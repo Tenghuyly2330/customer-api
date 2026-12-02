@@ -87,7 +87,7 @@ pipeline {
 											-d disable_web_page_preview=true \
 											-d text="<b>Stage</b>: Deploy ${PROJECT_NAME} \
 											%0A<b>Status</b>: ${currentBuild.currentResult} \
-											%0A<b>Version</b>: ${app_env}-${BUILD_NUMBER} \
+											%0A<b>Version</b>: ${app_env}--v1.${BUILD_NUMBER} \
 											%0A<b>Environment</b>: ${app_env} \
                                             %0A<b>Release Note</b>: ${Release_Note}
 					"""
