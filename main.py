@@ -11,9 +11,9 @@ class Customer(BaseModel):
 
 
 CUSTOMERS: list[Customer] = [
-    Customer(id=1, name="Ada Lovelace", email="ada@example.com"),
-    Customer(id=2, name="Grace Hopper", email="grace@example.com"),
-    Customer(id=3, name="Alan Turing", email="alan@example.com"),
+    Customer(id=1, name="Alisha", email="alisha@example.com"),
+    Customer(id=2, name="Shreyas", email="shreyas@example.com"),
+    Customer(id=3, name="Kunal", email="kunal@example.com"),
 ]
 
 
