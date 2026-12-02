@@ -81,15 +81,14 @@ pipeline {
         always{
             script{
 					sh """
-						curl -s -X POST https://api.telegram.org/bot$Telegram_Token/sendMessage \
+						curl -s -X POST https://api.telegram.org/bot${Telegram_Token}/sendMessage \
 											-d chat_id=${Telegram_ChatID} \
 											-d parse_mode="HTML" \
 											-d disable_web_page_preview=true \
 											-d text="<b>Stage</b>: Deploy ${PROJECT_NAME} \
 											%0A<b>Status</b>: ${currentBuild.currentResult} \
-											%0A<b>Version</b>: ${app_env}--v1.${BUILD_NUMBER} \
-											%0A<b>Environment</b>: ${app_env} \
-                                            %0A<b>Release Note</b>: ${Release_Note}
+											%0A<b>Version</b>: ${APP_ENV}-v1.${BUILD_NUMBER} \
+											%0A<b>Environment</b>: ${APP_ENV}"
 					"""
 			}
         }
