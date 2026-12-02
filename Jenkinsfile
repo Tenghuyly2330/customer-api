@@ -78,24 +78,20 @@ pipeline {
     }
 
     post {
-        success {
-            sh '''
-                curl -s -X POST "https://api.telegram.org/bot${Telegram_Token}/sendMessage" \
-                    -d chat_id="${Telegram_ChatID}" \
-                    --data-urlencode "text=SUCCESS: ${JOB_NAME} #${BUILD_NUMBER} (${APP_ENV}) deployed ${IMAGE_NAME}" \
-                    >/dev/null || true
-            '''
-        }
-        failure {
-            sh '''
-                curl -s -X POST "https://api.telegram.org/bot${Telegram_Token}/sendMessage" \
-                    -d chat_id="${Telegram_ChatID}" \
-                    --data-urlencode "text=FAILED: ${JOB_NAME} #${BUILD_NUMBER} (${APP_ENV})" \
-                    >/dev/null || true
-            '''
-        }
         always {
-            sh 'docker logout >/dev/null 2>&1 || true'
+            withEnv(["BUILD_STATUS=${currentBuild.currentResult}"]) {
+                sh '''
+                    docker logout >/dev/null 2>&1 || true
+                    if ! command -v curl >/dev/null 2>&1; then
+                        echo "curl is not installed; skipping Telegram notification"
+                        exit 0
+                    fi
+                    curl -sS -w "\nTelegram HTTP:%{http_code}\n" \
+                        -X POST "https://api.telegram.org/bot${Telegram_Token}/sendMessage" \
+                        -d chat_id="${Telegram_ChatID}" \
+                        --data-urlencode "text=${BUILD_STATUS}: ${JOB_NAME} #${BUILD_NUMBER} (${APP_ENV:-unknown}) ${IMAGE_NAME:-}" || true
+                '''
+            }
             echo 'Pipeline finished'
         }
     }
